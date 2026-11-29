@@ -318,10 +318,10 @@ class SAIv2_API_2026_07_02b(SAIv2_API_Base):
     session_offset = 0x32eb20
 
 @register_sai_api
-class SAIv2_API_2026_11_20_alpha(SAIv2_API_Base):
-    version_name = 'SAI Ver.2 (64bit) Alpha.2026.11.20'
-    exe_hash = '611b7b874a22fff786443140a8ad707f'
-    session_offset = 0x486280
+class SAIv2_API_2026_11_29b_alpha(SAIv2_API_Base):
+    version_name = 'SAI Ver.2 (64bit) Alpha.2026.11.29b'
+    exe_hash = '1303b0eb528889f3a64586e721fd86a4'
+    session_offset = 0x487380
 
     class SAICanvas(SAIv2CanvasBase):
         pass
