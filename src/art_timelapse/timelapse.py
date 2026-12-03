@@ -89,7 +89,16 @@ def image_thumbnail(image:np.ndarray, size:Size, dst=None, interpolation=cv2.INT
     fit_size = get_fit_size(image_size, size)
     if dst is not None and get_size(dst) != fit_size:
         dst = None
-    return cv2.resize(image, fit_size, dst=dst, interpolation=interpolation)
+    try:
+        return cv2.resize(image, fit_size, dst=dst, interpolation=interpolation)
+    # Something stupid happens sometimes when resizing the canvas,
+    # and I can't figure out what, so fall back to the slow path (letting CV allocate new memory).
+    # cv2.error: OpenCV(4.13.0) :-1: error: (-5:Bad argument) in function 'resize'
+    # > Overload resolution failed:
+    # >  - Layout of the output array dst is incompatible with cv::Mat
+    # >  - Expected Ptr<cv::UMat> for argument 'dst'
+    except:
+        return cv2.resize(image, fit_size, interpolation=interpolation)
 
 def is_image_equal(a:np.ndarray | None, b:np.ndarray | None) -> bool:
     return (a is not None and b is not None) and (a.shape == b.shape) and (np.all(a == b))
