@@ -319,8 +319,8 @@ class SAIv2_API_2026_07_02b(SAIv2_API_Base):
 
 @register_sai_api
 class SAIv2_API_2026_11_29b_alpha(SAIv2_API_Base):
-    version_name = 'SAI Ver.2 (64bit) Alpha.2026.11.29b'
-    exe_hash = '1303b0eb528889f3a64586e721fd86a4'
+    version_name = 'SAI Ver.2 (64bit) Alpha.2026.12.06'
+    exe_hash = 'cb187bd3b2e232e75c36793dfe2bef64'
     session_offset = 0x487380
 
     class SAICanvas(SAIv2CanvasBase):
